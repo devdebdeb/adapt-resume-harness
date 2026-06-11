@@ -1,0 +1,26 @@
+Read the academic background files for institution `{{INSTITUTION}}`.
+
+## Step 1 — Read source files
+Read the following files:
+- `formacao/{{INSTITUTION}}/README.md` — degree, GPA, institution context, academic highlights
+- `formacao/{{INSTITUTION}}/cursos_habilidades.md` — all courses grouped by area with extracted skills
+
+If only README.md exists, proceed with that alone and note the missing courses file.
+
+## Step 2 — Update habilidades.md
+Read `contexto/habilidades.md`. For each skill listed in cursos_habilidades.md:
+- Skills explicitly listed under "Skills:" in each course → add as `documented`, source = `formacao/{{INSTITUTION}}/cursos_habilidades.md`
+- If the same skill already exists in habilidades.md from a project or experience source: upgrade Level if justified and append the formacao source (comma-separated) — the real-world source validates the academic skill
+- Apply Level 1 and Level 2 inference rules from CLAUDE.md → add as `inferred`
+- If Level 3+ inferences are found, append to `## Suggested Skills` section and notify user
+
+If `contexto/habilidades.md` does not exist, create it with headers for all categories defined in CLAUDE.md.
+
+## Step 3 — Confirm
+Print a summary:
+- Institution and degree read from README.md
+- GPA noted (for use in resume education section)
+- N skills added/updated as documented
+- N skills added as inferred
+- N skills upgraded (already existed from project/experience, now also validated by formacao)
+- Suggested skills awaiting confirmation (list them)

@@ -1,0 +1,24 @@
+# Local backup of personal data (created when sanitizing for public commits)
+.private/
+
+# Resume outputs — never commit, stays local only
+output/*
+
+# Keep the folder tracked but not its contents
+!output/.gitkeep
+
+# macOS
+.DS_Store
+
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# PDF originals — optional: remove this line if you want to version PDFs
+# certificacoes/pdfs/
+
+# Editor
+.vscode/
+.idea/
+*.swp

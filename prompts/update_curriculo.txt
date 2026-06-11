@@ -1,0 +1,180 @@
+Generate a tailored resume for the following job posting.
+
+JOB POSTING:
+{{VAGA}}
+
+---
+
+## Step 1 — Analyze the job posting
+
+Extract and present:
+
+### A. Priority Hard Skills
+List all technologies, languages, frameworks, and tools mentioned.
+Tag each as:
+- 🔴 Required (explicitly stated as required/mandatory)
+- 🟡 Preferred (stated as nice-to-have or preferred)
+- 🟢 Differentiator (mentioned as a plus or bonus)
+
+### B. Soft Skills Expected
+List behavioral and interpersonal skills implied or stated.
+
+### C. ATS Keywords
+List the exact keyword strings that appear in the posting — these must appear literally in the resume.
+
+### D. Seniority & Context
+- Expected level (junior/mid/senior/lead)
+- Company sector and apparent size
+- Role's primary business problem to solve (1-2 sentences)
+
+---
+
+## Step 2 — Read all context sources
+
+Read ALL of the following before proceeding:
+- `contexto/habilidades.md` — master skills table
+- `contexto/projetos_resumo.md` — portfolio project summaries
+- `contexto/experiencias_resumo.md` — work experience summaries
+- Every `README.md` inside `formacao/` — degree, GPA, institution
+- Every `cursos_habilidades.md` inside `formacao/` — academic skills by area
+
+Build a compatibility table:
+
+| Job Requirement | Have it? | Where |
+|---|---|---|
+| [skill] | ✅ documented / ⚠️ inferred / ❌ gap | [source] |
+
+At the end: **Estimated match score: X/10** with brief justification.
+For each ❌ gap: note if it's Level 1-2 adjacent (learnable quickly) or a true gap.
+
+---
+
+## Step 3 — Select best-fit content
+
+From all sources, select:
+- The 3-5 most relevant projects from `projetos_resumo.md`
+- The most relevant experiences from `experiencias_resumo.md`
+- Academic background from `formacao/` — degree, institution, GPA, relevant courses
+- Skills to highlight (prioritize those matching 🔴 and 🟡 requirements)
+
+---
+
+## Step 4 — Generate adapted resume
+
+Detect the language of the job posting. Generate the resume in that language.
+If Portuguese: use PT-BR. If English: use EN-US.
+
+Apply the **Writing Style — Avoid AI-Sounding Text** rules from `CLAUDE.md` to all freeform prose (Professional Summary, and any cover letter / "why I'm interested" text generated later). Bullet points follow the XYZ method instead and are exempt.
+
+Use this structure:
+
+```
+[FULL NAME]
+[ROLE TITLE — match the job title from the posting]
+[Location] | [Phone] | [Email] | LinkedIn: [handle] | GitHub: [handle] | [Languages]
+
+── PROFESSIONAL SUMMARY ─────────────────────────────────
+[3-4 lines. Include exact ATS keywords from the posting.
+Mention years of experience, primary stack the company wants,
+and the specific value delivered. Match the job title exactly.]
+
+── CORE COMPETENCIES ────────────────────────────────────
+[3-5 thematic groups, named after the posting's own categories
+(e.g. "Risk & Fraud Detection", "Machine Learning & AI", "Data
+Engineering & Cloud", "Data Visualization & Business"). Each group
+is a comma-separated list of skills/keywords from habilidades.md
+and the job posting. Apply the transferable skill framing rule
+here for any posting-named tools the user doesn't directly have.]
+
+── TECHNICAL SKILLS ─────────────────────────────────────
+[Organized by category. Put skills matching 🔴 requirements FIRST.
+Use exact tool names as they appear in the job posting.]
+
+── PROFESSIONAL EXPERIENCE ──────────────────────────────
+[Company] | [Role] | [Period]
+• [XYZ bullet — most relevant to this job FIRST]
+• [XYZ bullet]
+• [XYZ bullet]
+
+── SELECTED PROJECTS ────────────────────────────────────
+[2-4 most relevant projects]
+[Project Name] | [GitHub/Kaggle link if available]
+• [XYZ bullet describing the project]
+• Stack: [list technologies — use job posting keywords where applicable]
+
+── EDUCATION ────────────────────────────────────────────
+[Degree] | [Institution] | [Period]
+[Relevant coursework: list 3-5 courses most aligned to this job posting]
+[Academic highlights if relevant: thesis, scientific initiation, awards]
+
+── CERTIFICATIONS ───────────────────────────────────────
+[Certification Name] | [Issuer] | [Year]
+```
+
+### Education section rules
+- Always include degree, institution, and expected graduation
+- **Never include GPA** — omit always, no exceptions
+- Select 3-5 courses from `formacao/cursos_habilidades.md` most relevant to THIS job posting — not always the same courses
+- Include scientific initiation (IC/PIBIC) if it adds technical credibility for the role
+- Include TCC/thesis title if the topic is relevant to the job
+- If the job explicitly asks for a specific degree or field, make sure it appears verbatim
+
+### XYZ Method Rules (mandatory for every bullet)
+Every bullet must follow: "Accomplished [X] as measured by [Y], by doing [Z]"
+- X = specific result
+- Y = quantifiable metric (%, time, $, data volume, accuracy, users)
+- Z = how (technology, method, approach)
+If metric is unavailable in context files, use `~` for approximation or `[metric needed]`.
+
+---
+
+## Step 4.5 — Tighten Pass
+
+Before the ATS checklist, compress every bullet:
+- Each bullet must be 1 line, max 2.
+- Lead with the result/metric, then the method (drop secondary clauses).
+- If a project/role has 4+ noteworthy facts, keep only the 2 strongest metrics — merge or cut the rest.
+- Verify every bullet still contains at least one number/result (%, $, time, volume, score). If a bullet has none, either find a metric from the source files or flag `[metric needed]`.
+- Re-check total length still fits the page limit (2 pages EN / 3 pages PT-BR).
+
+---
+
+## Step 5 — ATS Checklist
+
+Verify and report on each item:
+- [ ] All 🔴 required keywords appear literally in the resume text
+- [ ] Job title from posting appears in the Professional Summary
+- [ ] Degree field matches what the job posting requires
+- [ ] No tables, columns, or graphic elements (breaks ATS parsing)
+- [ ] Consistent date formatting throughout
+- [ ] No photo, full address, or government ID numbers
+- [ ] Action verbs in past tense for previous roles
+- [ ] Most relevant projects and experiences appear first
+
+---
+
+## Step 6 — Write output file
+
+Save the complete resume to `output/[company_name]/[your-name]-[role_name].md`
+where:
+- your-name is your name in kebab-case, as set in the Contact Information section of CLAUDE.md
+- company_name is extracted from the job posting (snake_case, no spaces)
+- role_name is derived from the job title (kebab-case, e.g. "Data Scientist - Risk" → `data-scientist-risk`)
+
+Create the `output/[company_name]/` folder if it doesn't exist.
+
+Print the output file path when done.
+
+---
+
+## Step 7 — Export to PDF
+
+Run: `.venv/Scripts/python.exe scripts/md_to_pdf.py "output/[company_name]/[your-name]-[role_name].md"`
+
+This generates `output/[company_name]/[your-name]-[role_name].pdf` alongside the Markdown file. Print the PDF path when done. If the command fails (e.g. `.venv` missing), tell the user to run `make venv` first, then retry.
+
+---
+
+Then ask: "Would you like me to also generate the [other language] version, a cover letter, or LinkedIn About text for this role?"
+
+If the user requests a cover letter, "why I'm interested" answer, or LinkedIn About text, write it following the **Writing Style — Avoid AI-Sounding Text** rules from `CLAUDE.md`: anchor every claim to a specific project/metric/skill from the context files, vary sentence length, no banned words/structures, no em dashes, no generic flattery or aspirational closers.

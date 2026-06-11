@@ -1,0 +1,38 @@
+Process the certification file at {{CERT}}.
+
+## Step 1 — Extract text from PDF
+Read the PDF at {{CERT}} and extract all text content.
+
+## Step 2 — Create markdown cache
+Determine the certification name from the extracted text (look for the certificate title, credential name, or qualification name).
+
+Create a markdown file at `certificacoes/[cert_name_snake_case].md` using this format:
+
+```markdown
+# [Full Certification Name]
+**Issuer:** [Issuing organization]
+**Date:** [Issue date if found, otherwise "N/A"]
+**Credential ID:** [ID or URL if found, otherwise "N/A"]
+**Source PDF:** {{CERT}}
+_Extracted by curriculum agent. Do not edit manually._
+
+## Topics Covered
+[Bullet list of all topics, modules, or domains mentioned in the certificate or visible from context]
+
+## Skills Demonstrated
+[Bullet list of skills this certification validates — extracted from the document text and the known curriculum of this certification]
+```
+
+## Step 3 — Update habilidades.md
+Read `contexto/habilidades.md`. For each skill identified in the certification:
+- If skill already exists: update Source to include this cert path, upgrade Level if justified
+- If skill is new: add as `documented` with source pointing to the new .md cache file
+- Apply Level 1 and Level 2 inference rules from CLAUDE.md
+- If Level 3+ inferences are found, append to `## Suggested Skills` section and notify user
+
+## Step 4 — Confirm
+Print a summary:
+- Certification name and cache file created at
+- N skills added/updated as documented
+- N skills added as inferred
+- Suggested skills awaiting confirmation (list them)
